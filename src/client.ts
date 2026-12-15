@@ -8,7 +8,7 @@ import type {
   TransferQuoteRequest,
 } from './types.js'
 
-export interface BitcoinSolanaClientOptions {
+export interface RuneStackClientOptions {
   baseUrl: string
   /** Gateway API token. Keep this server-side; never embed it in browser bundles. */
   apiKey?: string
@@ -28,12 +28,12 @@ export class PlatformApiError extends Error {
   }
 }
 
-export class BitcoinSolanaClient {
+export class RuneStackClient {
   private readonly baseUrl: URL
   private readonly fetcher: typeof fetch
   private readonly timeoutMs: number
 
-  constructor(private readonly options: BitcoinSolanaClientOptions) {
+  constructor(private readonly options: RuneStackClientOptions) {
     let url: URL
     try {
       url = new URL(options.baseUrl)

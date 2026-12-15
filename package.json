@@ -1,9 +1,9 @@
 {
-  "name": "bitcoin-solana-assets",
+  "name": "runestack",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "TypeScript SDK for integrating Bitcoin-native assets into Solana applications",
+  "description": "RuneStack TypeScript SDK for integrating Bitcoin-native assets into Solana applications",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
