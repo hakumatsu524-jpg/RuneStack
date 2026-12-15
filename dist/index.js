@@ -1,1 +1,1 @@
-export { BitcoinSolanaClient, PlatformApiError } from './client.js';
+export { RuneStackClient, PlatformApiError } from './client.js';

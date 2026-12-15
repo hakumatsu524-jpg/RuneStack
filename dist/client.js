@@ -8,7 +8,7 @@ export class PlatformApiError extends Error {
         this.code = code;
     }
 }
-export class BitcoinSolanaClient {
+export class RuneStackClient {
     options;
     baseUrl;
     fetcher;

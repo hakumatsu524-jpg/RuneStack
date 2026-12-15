@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { BitcoinSolanaClient, PlatformApiError } from '../dist/index.js'
+import { RuneStackClient, PlatformApiError } from '../dist/index.js'
 
 const quoteRequest = {
   assetId: 'rune:840000:1',
@@ -10,13 +10,13 @@ const quoteRequest = {
 }
 
 test('requires a secure gateway URL outside localhost', () => {
-  assert.throws(() => new BitcoinSolanaClient({ baseUrl: 'http://gateway.example' }), /HTTPS/)
-  assert.doesNotThrow(() => new BitcoinSolanaClient({ baseUrl: 'http://localhost:8080' }))
+  assert.throws(() => new RuneStackClient({ baseUrl: 'http://gateway.example' }), /HTTPS/)
+  assert.doesNotThrow(() => new RuneStackClient({ baseUrl: 'http://localhost:8080' }))
 })
 
 test('sends a validated transfer quote and auth header', async () => {
   let captured
-  const client = new BitcoinSolanaClient({
+  const client = new RuneStackClient({
     baseUrl: 'https://gateway.example/api',
     apiKey: 'server-token',
     fetch: async (url, init) => {
@@ -34,7 +34,7 @@ test('sends a validated transfer quote and auth header', async () => {
 
 test('rejects non-integer asset amounts before making a request', async () => {
   let called = false
-  const client = new BitcoinSolanaClient({
+  const client = new RuneStackClient({
     baseUrl: 'https://gateway.example',
     fetch: async () => {
       called = true
@@ -47,7 +47,7 @@ test('rejects non-integer asset amounts before making a request', async () => {
 
 test('uses a stable idempotency header when creating a transfer', async () => {
   let captured
-  const client = new BitcoinSolanaClient({
+  const client = new RuneStackClient({
     baseUrl: 'https://gateway.example',
     fetch: async (_url, init) => {
       captured = init
@@ -60,7 +60,7 @@ test('uses a stable idempotency header when creating a transfer', async () => {
 })
 
 test('preserves structured gateway errors', async () => {
-  const client = new BitcoinSolanaClient({
+  const client = new RuneStackClient({
     baseUrl: 'https://gateway.example',
     fetch: async () => Response.json({ error: { message: 'Quote expired', code: 'QUOTE_EXPIRED' } }, { status: 409 }),
   })
