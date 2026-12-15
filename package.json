@@ -1,0 +1,26 @@
+{
+  "name": "bitcoin-solana-assets",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "TypeScript SDK for integrating Bitcoin-native assets into Solana applications",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.sdk.json",
+    "typecheck": "tsc -p tsconfig.sdk.json --noEmit",
+    "test": "pnpm build && node --test test/*.test.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^24",
+    "typescript": "5.7.3"
+  }
+}
